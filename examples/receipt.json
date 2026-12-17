@@ -1,0 +1,14 @@
+{
+  "items": [
+    {"name": "Coffee", "qty": 2, "price": "3.50"},
+    {"name": "Bagel", "qty": 1, "price": "2.25"}
+  ],
+  "tax_rate": "8.875",
+  "tip_percent": 15,
+  "paid": 20,
+  "subtotal": "9.25",
+  "tax": "0.82",
+  "tip": "1.39",
+  "total": "11.46",
+  "change": "8.54"
+}

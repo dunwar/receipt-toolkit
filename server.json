@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.dunwar/receipt-toolkit",
+  "title": "receipt-toolkit",
+  "description": "Calculate and verify receipts locally: items, discount, tax, tip, total and change.",
+  "version": "0.1.0",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/dunwar/receipt-toolkit"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "receipt-toolkit",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "packageArguments": [
+        {"type": "named", "name": "--from", "value": "receipt-toolkit[mcp]"},
+        {"type": "positional", "value": "receipt-toolkit-mcp"}
+      ],
+      "transport": {"type": "stdio"}
+    }
+  ]
+}

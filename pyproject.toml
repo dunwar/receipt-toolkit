@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "receipt-toolkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Calculate and verify receipts from the command line: items, discount, tax, tip, total and change. Pure Python, zero dependencies, optional MCP server."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,6 +26,9 @@ mcp = ["mcp>=1.2,<2"]
 [project.scripts]
 receipt-toolkit = "receipt_toolkit.cli:main"
 receipt-toolkit-mcp = "receipt_toolkit.mcp_server:main"
+
+[project.gui-scripts]
+receipt-toolkit-gui = "receipt_toolkit.gui:main"
 
 [project.urls]
 Homepage = "https://buildreceipt.com/receipt-maker"

@@ -1,0 +1,92 @@
+name: Desktop release
+
+# Builds the tkinter desktop app with PyInstaller on Windows, macOS and
+# Linux runners and attaches zipped builds to the GitHub Release for the
+# pushed tag. Also runnable manually (workflow_dispatch) against an
+# existing tag to rebuild/replace the desktop assets.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach desktop builds to"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: receipt-toolkit-desktop-windows.zip
+          - os: macos-latest
+            asset: receipt-toolkit-desktop-macos.zip
+          - os: ubuntu-latest
+            asset: receipt-toolkit-desktop-linux.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install . pyinstaller
+      - name: Run tests
+        shell: bash
+        run: python -m unittest discover -s tests -v
+      - name: Build desktop app (PyInstaller)
+        shell: bash
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed \
+            --name receipt-toolkit-desktop desktop_main.py
+          ls -la dist/
+      - name: Smoke-test the packaged binary
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            ./dist/receipt-toolkit-desktop.exe --self-test
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            ./dist/receipt-toolkit-desktop.app/Contents/MacOS/receipt-toolkit-desktop --self-test
+          else
+            ./dist/receipt-toolkit-desktop --self-test
+          fi
+      - name: Zip the build
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            powershell -Command "Compress-Archive -Path dist/receipt-toolkit-desktop.exe -DestinationPath release-assets/${{ matrix.asset }}"
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            ditto -c -k --keepParent dist/receipt-toolkit-desktop.app release-assets/${{ matrix.asset }}
+          else
+            (cd dist && zip ../release-assets/${{ matrix.asset }} receipt-toolkit-desktop)
+          fi
+          ls -la release-assets/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: release-assets/${{ matrix.asset }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Attach desktop builds to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: release-assets/*.zip
+          fail_on_unmatched_files: true

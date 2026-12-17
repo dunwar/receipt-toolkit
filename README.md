@@ -142,6 +142,44 @@ make_change("17.83", 20)["breakdown"]
 #  {"denomination": "0.05", "count": 1}, {"denomination": "0.01", "count": 2}]
 ```
 
+## Desktop app (GUI)
+
+Prefer clicking to typing? Download the desktop build for your OS from
+the [latest GitHub Release](https://github.com/dunwar/receipt-toolkit/releases/latest)
+— no Python needed:
+
+| OS | Asset | Run |
+| --- | --- | --- |
+| Windows | `receipt-toolkit-desktop-windows.zip` | Unzip, run `receipt-toolkit-desktop.exe` |
+| macOS | `receipt-toolkit-desktop-macos.zip` | Unzip, open `receipt-toolkit-desktop.app` |
+| Linux | `receipt-toolkit-desktop-linux.zip` | Unzip, `chmod +x receipt-toolkit-desktop`, run it |
+
+The window has a **Calculate** tab (items as `name:qty:price`, one per
+line, plus discount / tax / tip / paid / currency) and a **Verify JSON**
+tab (paste or open a receipt JSON and check its claimed amounts), using
+the exact same `Decimal` math as the CLI. Everything runs locally;
+nothing is uploaded.
+
+The builds are unsigned, so Windows SmartScreen may warn ("More info" →
+"Run anyway") and macOS Gatekeeper may require right-click → "Open" the
+first time. Prefer to build it yourself, or run the GUI from source?
+
+```bash
+pip install .             # from a clone of this repo
+receipt-toolkit-gui       # or: python -m receipt_toolkit.gui
+
+pip install pyinstaller   # build the standalone app yourself
+pyinstaller --onefile --windowed --name receipt-toolkit-desktop desktop_main.py
+```
+
+> Disclosure: this tool is made by **Jimmy**, the same team behind
+> [BuildReceipt](https://buildreceipt.com). If you would rather make a
+> printable receipt in the browser — free, no sign-up, no watermark,
+> processed locally — use the
+> [receipt maker](https://buildreceipt.com/receipt-maker). For an honest
+> comparison of receipt generators, see
+> [best receipt generator](https://buildreceipt.com/best-receipt-generator).
+
 ## MCP server
 
 ```bash

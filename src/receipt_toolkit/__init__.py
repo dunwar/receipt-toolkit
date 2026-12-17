@@ -9,5 +9,5 @@
 
 from .core import ReceiptError, calculate, make_change, verify
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["calculate", "verify", "make_change", "ReceiptError", "__version__"]

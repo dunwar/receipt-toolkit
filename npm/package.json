@@ -1,0 +1,32 @@
+{
+  "name": "receipt-toolkit",
+  "version": "0.1.0",
+  "description": "Calculate and verify receipts from the command line: items, discount, tax, tip, total and change. Node wrapper around the Python receipt-toolkit CLI.",
+  "homepage": "https://buildreceipt.com/receipt-maker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dunwar/receipt-toolkit.git"
+  },
+  "license": "MIT",
+  "author": "Jimmy",
+  "bin": {
+    "receipt-toolkit": "bin/receipt-toolkit.js"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "receipt",
+    "invoice",
+    "calculator",
+    "tax",
+    "tip",
+    "change",
+    "verify",
+    "cli"
+  ]
+}

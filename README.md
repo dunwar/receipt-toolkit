@@ -183,3 +183,22 @@ python -m unittest discover -s tests -v
 MIT — see [LICENSE](LICENSE).
 
 — Jimmy
+
+## GitHub Action
+
+Verify a receipt JSON in CI (the job fails when the amounts do not add up):
+
+```yaml
+- uses: dunwar/receipt-toolkit@v0.1.0
+  with:
+    args: "verify --input receipt.json"
+```
+
+## npm
+
+```bash
+npx receipt-toolkit calc --item "Coffee:2:3.50" --tax-rate 8.875 --json
+```
+
+The npm package is a Node wrapper around this Python CLI (Python 3.10+
+required); see [`npm/`](npm/).

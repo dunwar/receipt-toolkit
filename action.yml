@@ -1,0 +1,28 @@
+name: "receipt-toolkit: calculate & verify receipts"
+description: "Calculate and verify receipts in CI: items, discount, tax, tip, total and change. Fails the job when a receipt does not add up."
+author: "Jimmy"
+branding:
+  icon: "file-text"
+  color: "green"
+inputs:
+  args:
+    description: "Arguments passed to the receipt-toolkit CLI, e.g. 'verify --input receipt.json' or 'calc --item Coffee:2:3.50 --tax-rate 8.875 --json'"
+    required: true
+  version:
+    description: "receipt-toolkit version to install from PyPI"
+    required: false
+    default: "0.1.0"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        TOOL_VERSION: ${{ inputs.version }}
+      run: pip install "receipt-toolkit==$TOOL_VERSION"
+    - shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: receipt-toolkit $TOOL_ARGS

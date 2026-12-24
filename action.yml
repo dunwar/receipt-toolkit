@@ -1,5 +1,5 @@
 name: "receipt-toolkit: calculate & verify receipts"
-description: "Calculate and verify receipts in CI: items, discount, tax, tip, total and change. Fails the job when a receipt does not add up."
+description: "Calculate and verify receipts in CI: items, discount, tax, tip, total, change."
 author: "Jimmy"
 branding:
   icon: "file-text"
